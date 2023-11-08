@@ -12,3 +12,5 @@ https://github.com/linux-chenxing/linux-chenxing.org
 [Libswscale](https://ffmpeg.org/libswscale.html)
 
 [libjpeg-turbo](https://libjpeg-turbo.org/)
+
+[Libavutil](https://ffmpeg.org/libavutil.html)

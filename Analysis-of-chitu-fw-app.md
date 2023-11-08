@@ -14,3 +14,12 @@ https://github.com/linux-chenxing/linux-chenxing.org
 [libjpeg-turbo](https://libjpeg-turbo.org/)
 
 [Libavutil](https://ffmpeg.org/libavutil.html)
+
+[libmi_panel.so](https://wx.comake.online/doc/d8clf27cnes2-SSD20X/customer/development/mi/en/mi_panel.html)
+
+[libmi_gfx.so](https://wx.comake.online/doc/d8clf27cnes2-SSD20X/customer/development/mi/en/mi_gfx.html)
+
+[libmi_disp.so](https://wx.comake.online/doc/d8clf27cnes2-SSD20X/customer/development/mi/en/mi_disp.html)
+
+[libmi_sys.so](https://wx.comake.online/doc/d8clf27cnes2-SSD20X/customer/development/mi/en/mi_sys.html)
+

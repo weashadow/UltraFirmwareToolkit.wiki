@@ -23,3 +23,7 @@ https://github.com/linux-chenxing/linux-chenxing.org
 
 [libmi_sys.so](https://wx.comake.online/doc/d8clf27cnes2-SSD20X/customer/development/mi/en/mi_sys.html)
 
+## As part of the application:
+
+[Light and Versatile Graphics Library](https://docs.lvgl.io/master/intro/index.html)
+

@@ -6,3 +6,7 @@ https://github.com/linux-chenxing/linux-chenxing.org
 [Eclipse Paho C Client Library for the MQTT Protocol](https://github.com/eclipse/paho.mqtt.c)
 
 [Netlink Protocol Library Suite (libnl)](https://www.infradead.org/~tgr/libnl/)
+
+[libpng](http://www.libpng.org/pub/png/libpng.html)
+
+[Libswscale](https://ffmpeg.org/libswscale.html)

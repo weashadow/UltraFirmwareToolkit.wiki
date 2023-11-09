@@ -38,7 +38,7 @@ Say move z axis up by 10mm:
 ```
 const request_speed = 8000;
 const speed = (request_speed - fpga_f0) / fpga_df;  // speed = 18
-const speed_result = ((speed + 2 & 0xff) << 8 | (speed + 2) >> 8) & 0xff // speed_result = 1400
+const speed_result = ((speed + 2 & 0xff) << 8 | (speed + 2) >> 8) & 0xff // speed_result = 0x1400
 ```
 
 ### Distance

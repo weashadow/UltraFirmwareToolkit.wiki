@@ -3,7 +3,7 @@ To let the data send to FPGA work, one should first move axis manually on Saturn
 ## Parameters
 # Speed
 
-The speed send to `fpga_stpper_ctrl` is:
+The speed send to `fpga_stpper_ctrl` in manual control is:
 1. move by 10mm and 50 mm: `0d8000`
 2. move by 1mm: `0d5600`
 

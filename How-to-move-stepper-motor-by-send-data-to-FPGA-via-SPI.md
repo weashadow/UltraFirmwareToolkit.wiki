@@ -15,8 +15,8 @@ The distance send to `fpga_stepper_ctrl` is:
   2. move by 10mm: `0d8000`
   3. move by 50mm: `0d40000`
 * move DOWN:
-  2. move by 10mm: `0xffffe0c0`
-  3. move by 50mm: `0xffff63c0`
+  1. move by 10mm: `0xffffe0c0`
+  2. move by 50mm: `0xffff63c0`
 It is obvious that move down is simply distance subtract by 0xffffffff.
 
 ## Data send to SPI by `spi_write`

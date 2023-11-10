@@ -69,7 +69,7 @@ const move_axis_command = 0x01fe;
 
 ### Construct data
 ```
-const data_to_move_axis_by_10mm_up = speed_result << 12 + distance_result << 8 + direction_result << 4 + control_command;
+const data_to_move_axis_by_10mm_up = speed_result << 48 + distance_result << 32 + direction_result << 16 + control_command;
 // const data_to_move_axis_by_10mm_up = 0x1400401f000001fe
 ```
 

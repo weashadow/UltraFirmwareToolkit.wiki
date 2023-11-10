@@ -2,7 +2,7 @@
 ## Parameter
 The command issue to FPGA via SPI to request interrupt info is `0x12fe`, 
 
-### Enable FPGA endstop
+### Check if FPGA endstop enabled
 After issue  `0x12fe` into FPGA via SPI. One can read 4 bytes from SPI.
 When endstop is (possibly not enabled) and not reached, the value is `0x060f03fe`
 command issue to fpga is `0x0e02fe`

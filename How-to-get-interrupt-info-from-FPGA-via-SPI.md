@@ -1,4 +1,4 @@
-> when sending to FPGA, it should be reverse to satisfy little endian.
+> when sending to FPGA, the data to be send should be reversed to satisfy little endian.
 ## Parameter
 The command issue to FPGA via SPI to request interrupt info is `0x12fe`, 
 

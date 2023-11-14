@@ -1,13 +1,31 @@
 To let the data send to FPGA work, one should first move axis manually on Saturn's control panel once, which will issue some init command to FPGA.
 
+# Get current position
+
+### Command
+the command to issue `move axis` to fpga is `0x10fe`
+```
+const move_axis_command = 0x10fe;
+```
+
+### Return value from FPGA
+* On a random position, the value is `0x0200401f000001fe`
+* After move axis up for 10mm, the value is `0x0200803e000801fe`
+* Continue move axis up for 10mm, the value is `0x0200c05d000801fe`
+* Then move axis down for 10mm, the value is `0x0280803e000801fe`
+
+It is obviously showed that `return_value && 0xffff00000000` is the current position of Z-axis, and `0x0280` , `0x0200` indicate the previous move direction.
+
+# Move stepper motor
+
 ## Parameters
-# Speed
+### Speed
 
 The speed send to `fpga_stpper_ctrl` in manual control is:
 1. move by 10mm and 50 mm: `0d8000`
 2. move by 1mm: `0d5600`
 
-# Distance
+### Distance
 
 The distance send to `fpga_stepper_ctrl` is:
 * move UP:

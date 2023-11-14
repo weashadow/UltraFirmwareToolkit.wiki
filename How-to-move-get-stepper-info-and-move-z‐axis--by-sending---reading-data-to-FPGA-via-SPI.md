@@ -5,7 +5,7 @@ To let the data send to FPGA work, one should first move axis manually on Saturn
 ### Command
 the command to issue `move axis` to fpga is `0x10fe`
 ```
-const move_axis_command = 0x10fe;
+const get_axis_info_command = 0x10fe;
 ```
 
 ### Return value from FPGA

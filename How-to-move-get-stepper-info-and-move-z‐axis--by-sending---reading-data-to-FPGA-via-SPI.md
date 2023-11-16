@@ -9,12 +9,14 @@ const get_axis_info_command = 0x10fe;
 ```
 
 ### Return value from FPGA
-* On a random position, the value is `0x0200401f000001fe`
-* After move axis up for 10mm, the value is `0x0200803e000801fe`
-* Continue move axis up for 10mm, the value is `0x0200c05d000801fe`
-* Then move axis down for 10mm, the value is `0x0280803e000801fe`
+* On a random position, the value is            `0x0200401f000001fe`
+* After move axis up for 10mm, the value is     `0x0200803e000801fe`
+* Continue move axis up for 10mm, the value is  `0x0200c05d000801fe`
+* Then move axis down for 10mm, the value is    `0x0280803e000801fe`
+* After homing Z axis the value is              `0x02800000008001fe`
+* After moving Z axis to near top, the value is `0x0200203c030801fe`
 
-It is obviously showed that `return_value && 0xffff00000000` is the current position of Z-axis, and `0x0280` , `0x0200` indicate the previous move direction.
+It is showed that `return_value && 0xffffff000000` might be the current position of Z-axis, and `0x0280` , `0x0200` indicate the previous move direction.
 
 # Move stepper motor
 
@@ -94,3 +96,6 @@ const data_to_move_axis_by_10mm_up = speed_result << 48 + distance_result << 32 
 ### Send to FPGA
 
 In order to adjust little endian chip, the data to be send should be reversed.
+
+# Halt the stepper motor
+the command to issue `move axis` to fpga is `0x00fe`

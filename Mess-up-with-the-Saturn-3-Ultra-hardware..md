@@ -1,9 +1,3 @@
-### SYSFS
-After some echo/cat, turns out:
-1. /sys/class/pwm/pwm0 is used for control UV light
-2. /sys/class/pwm/pwm2 is used for control chassis fan
-3. /sys/class/pwm/pwm3 is used for beep 
-
 ### Data dumped from onboard UART
 
 ## Hardware wiring 

@@ -1,4 +1,6 @@
-To let the data send to FPGA work, one should first move axis manually on Saturn's control panel once, which will issue some init command to FPGA.
+To let the data send to FPGA work, one should first move axis manually on Saturn's control panel once, which will issue some init command to FPGA. This requirement should not be need in the future.
+
+The FPGA should be placed into command mode first.
 
 # Get current position
 

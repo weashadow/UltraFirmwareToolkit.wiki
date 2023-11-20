@@ -1,9 +1,10 @@
-Thanks to the help of [this link](https://github.com/nviennot/reversing-mono4k/blob/main/writeup/part10/README.md), one can construct extracted `exposure_test_image0.bin` `exposure_test_image1.bin` `exposure_test_image2.bin` by this way:
+## Construct image
+With the assistant of  [this link](https://github.com/nviennot/reversing-mono4k/blob/main/writeup/part10/README.md), one can construct extracted `exposure_test_image0.bin` `exposure_test_image1.bin` `exposure_test_image2.bin` in this manner:
 ```js
 const Jimp = require('jimp');
 const fs = require('fs');
 
-async function decodeCtbImage(encodedRle) {
+async function constructImage(encodedRle) {
     const width = 11520;
     const height = 5120;
     let image = new Jimp(width, height);
@@ -46,12 +47,28 @@ fs.readFile('./exposure_test_image0.bin', async (err, data) => {
     } else {
         // get ride of the first 48 bytes
         data = data.subarray(0x30);
-        let decoded = await decodeCtbImage(data);
+        let decoded = await constructImage(data);
         decoded.write('./exposure_test_image1.png');
     }
 });
 ```
 
-The gray scale still need to be adjusted.
+The gray scale still needs to be adjusted.
 
-The next step is show the image on Saturn 3 Ultra by command. Sit tight.
+## Show image on 12k screen
+
+Before sending image data to the FPGA via SPI, the FPGA command mode should be disabled. Then, a sequence of instructions should be sent:
+
+```
+let command = [0, 0xfe];
+send(command);  // The actual command been sent should be reversed due to big/little endian.
+let command = [0x10, 0xfe];
+send(command);
+let command = [0x20, 0xfe];
+send(command);
+let command = [0xfd, 0xfe];
+send(command);
+```
+
+After that, image data can be sent to the FPGA. However, the bit order should not be reversed. Then, [0x8, 0xfe] should be sent to the FPGA. At this point, the image should be visible on the 12K screen.
+
